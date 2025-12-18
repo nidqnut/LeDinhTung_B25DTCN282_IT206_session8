@@ -1,0 +1,58 @@
+#include <stdio.h>
+#include <string.h>
+
+// �?nh nghia struct Student
+struct Student {
+    int id;
+    char name[50];
+    int age;
+    float gpa;
+};
+
+// H�m in danh s�ch sinh vi�n du?i d?ng b?ng
+void printStudents(struct Student students[], int count) {
+    printf("\n");
+    printf("+----+----------------------+-----+-------+\n");
+    printf("| ID | Name                 | Age |  GPA  |\n");
+    printf("+----+----------------------+-----+-------+\n");
+    
+    for (int i = 0; i < count; i++) {
+        printf("| %-2d | %-20s | %-3d | %5.2f |\n", 
+               students[i].id, 
+               students[i].name, 
+               students[i].age, 
+               students[i].gpa);
+    }
+    
+    printf("+----+----------------------+-----+-------+\n");
+    printf("\n");
+}
+
+int main() {
+    // Kh?i t?o 3 sinh vi�n
+    struct Student students[3];
+    
+    // Sinh vi�n 1
+    students[0].id = 1;
+    strcpy(students[0].name, "Nguyen Van A");
+    students[0].age = 20;
+    students[0].gpa = 3.75;
+    
+    // Sinh vi�n 2
+    students[1].id = 2;
+    strcpy(students[1].name, "Tran Thi B");
+    students[1].age = 19;
+    students[1].gpa = 3.92;
+    
+    // Sinh vi�n 3
+    students[2].id = 3;
+    strcpy(students[2].name, "Le Van C");
+    students[2].age = 21;
+    students[2].gpa = 3.68;
+    
+    // In danh s�ch sinh vi�n
+    printf("=== DANH SACH SINH VIEN ===\n");
+    printStudents(students, 3);
+    
+    return 0;
+}
